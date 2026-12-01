@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORD FIX — imlo xatolarini avtomatik tuzatish</title>
+<meta name="description" content="Oʻzbek, ingliz va rus tillarida imlo xatolarini bepul va roʻyxatdan oʻtmasdan tuzating.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo"><span class="mark">W</span><b>WORD FIX</b><i>AI</i></div>
+  <button id="themeBtn" class="icon" title="Mavzuni almashtirish" aria-label="Mavzu">🌓</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Imlo xatolarini <span>bir zumda</span> tuzating</h1>
+    <p>Matnni yozing yoki joylang — WORD FIX harflar, soʻzlar va butun matnni tahlil qilib, barcha xatolarni tuzatadi. Bepul, roʻyxatdan oʻtish shart emas.</p>
+  </section>
+
+  <section class="card controls">
+    <div class="group">
+      <label>1. Tilni tanlang</label>
+      <div class="seg" id="langSeg" role="tablist">
+        <button data-lang="auto">✨ Avto</button>
+        <button data-lang="uz" class="on">🇺🇿 Oʻzbekcha</button>
+        <button data-lang="en">🇬🇧 English</button>
+        <button data-lang="ru">🇷🇺 Русский</button>
+      </div>
+    </div>
+    <div class="group">
+      <label>2. Rejim</label>
+      <div class="seg" id="modeSeg">
+        <button data-mode="spell">Faqat imlo</button>
+        <button data-mode="full" class="on">Imlo + grammatika</button>
+      </div>
+    </div>
+    <label class="check"><input type="checkbox" id="aiToggle" checked> AI chuqur tahlil (internet kerak)</label>
+  </section>
+
+  <section class="panels">
+    <div class="card panel">
+      <div class="phead"><b>Asl matn</b><span id="count">0 soʻz · 0 belgi</span></div>
+      <textarea id="input" placeholder="Matnni shu yerga yozing yoki joylang…  Masalan: saLom, men ozbekiston haqida yozmoqchiman,,bu juda yaxsi sayt" spellcheck="false"></textarea>
+      <div class="tools">
+        <button id="pasteBtn" class="ghost">📋 Joylash</button>
+        <label class="ghost btn">📄 Fayl (.txt)<input type="file" id="fileIn" accept=".txt,text/plain" hidden></label>
+        <button id="clearBtn" class="ghost">🗑 Tozalash</button>
+        <button id="checkBtn" class="primary">✔ Tekshirish <small>Ctrl+Enter</small></button>
+      </div>
+    </div>
+
+    <div class="card panel">
+      <div class="phead"><b>Tuzatilgan matn</b><span id="stat">—</span></div>
+      <div id="result" class="result" aria-live="polite"><span class="muted">Natija shu yerda chiqadi.</span></div>
+      <div class="tools">
+        <label class="check"><input type="checkbox" id="diffToggle" checked> Oʻzgarishlarni belgilash</label>
+        <span class="sp"></span>
+        <button id="useBtn" class="ghost">↩ Chap tomonga olish</button>
+        <button id="dlBtn" class="ghost">⬇ Yuklab olish</button>
+        <button id="copyBtn" class="primary">📑 Nusxalash</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card history" id="histBox" hidden>
+    <div class="phead"><b>Oxirgi tekshiruvlar</b><button id="histClear" class="ghost small">Tozalash</button></div>
+    <ul id="histList"></ul>
+  </section>
+
+  <section class="tips">
+    <div class="card"><h3>🔤 Harf xatolari</h3><p>Notoʻgʻri bosh harflar (saLom → salom), tushib qolgan yoki ortiqcha harflar tuzatiladi.</p></div>
+    <div class="card"><h3>ʻ Oʻzbek belgilari</h3><p>oʻ, gʻ va tutuq belgisi (ʼ) avtomatik toʻgʻrilanadi: togri → toʻgʻri.</p></div>
+    <div class="card"><h3>🔒 Maxfiylik</h3><p>Matn saqlanmaydi. Tarix faqat brauzeringizda turadi.</p></div>
+  </section>
+</main>
+
+<footer>© WORD FIX AI · Bepul va cheklovsiz</footer>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
